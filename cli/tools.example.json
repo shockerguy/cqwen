@@ -1,0 +1,71 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_current_time",
+      "description": "Get the current date and time in UTC.",
+      "parameters": { "type": "object", "properties": {} }
+    },
+    "exec": { "argv": ["date", "-u", "+%Y-%m-%d %H:%M:%S UTC"], "confirm": false }
+  },
+
+  {
+    "type": "function",
+    "function": {
+      "name": "gpu_status",
+      "description": "Report NVIDIA GPU name, utilization, and memory use on this machine.",
+      "parameters": { "type": "object", "properties": {} }
+    },
+    "exec": {
+      "argv": ["nvidia-smi",
+               "--query-gpu=name,utilization.gpu,memory.used,memory.total",
+               "--format=csv"],
+      "confirm": false
+    }
+  },
+
+  {
+    "type": "function",
+    "function": {
+      "name": "list_directory",
+      "description": "List the contents of a directory on this machine.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Directory to list, absolute or relative."
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    "exec": { "argv": ["ls", "-la", "--", "{path}"], "confirm": false }
+  },
+
+  {
+    "type": "function",
+    "function": {
+      "name": "read_file",
+      "description": "Read a UTF-8 text file from this machine.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "File to read." }
+        },
+        "required": ["path"]
+      }
+    },
+    "exec": { "argv": ["cat", "--", "{path}"], "confirm": true }
+  },
+
+  {
+    "type": "function",
+    "function": {
+      "name": "disk_free",
+      "description": "Show free disk space on the machine's filesystems.",
+      "parameters": { "type": "object", "properties": {} }
+    },
+    "exec": { "argv": ["df", "-h"], "confirm": false }
+  }
+]

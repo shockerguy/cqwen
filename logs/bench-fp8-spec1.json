@@ -1,0 +1,76 @@
+{
+  "tag": "fp8-spec1",
+  "spec": {
+    "draft_tokens": 5982.0,
+    "accepted_tokens": 4947.0,
+    "acceptance_rate": 0.8269809428284854
+  },
+  "results": [
+    {
+      "scenario": "short-prompt",
+      "concurrency": 1,
+      "prompt_tokens": 31,
+      "completion_tokens": 256,
+      "ttft_p50": 0.04714236699965113,
+      "ttft_p95": 0.04714236699965113,
+      "decode_tok_s": 131.3096392352026,
+      "total_tok_s": 128.20192566090847,
+      "wall_s": 1.9968498810003439
+    },
+    {
+      "scenario": "short-prompt",
+      "concurrency": 4,
+      "prompt_tokens": 31,
+      "completion_tokens": 256,
+      "ttft_p50": 2.8764559679998456,
+      "ttft_p95": 2.87747148499966,
+      "decode_tok_s": 107.12418502500361,
+      "total_tok_s": 194.39502775608568,
+      "wall_s": 5.267624443999921
+    },
+    {
+      "scenario": "short-prompt",
+      "concurrency": 16,
+      "prompt_tokens": 31,
+      "completion_tokens": 256,
+      "ttft_p50": 0.40141690100017513,
+      "ttft_p95": 0.40330077999988134,
+      "decode_tok_s": 91.63699124659422,
+      "total_tok_s": 1165.3057846762415,
+      "wall_s": 3.5149572359996455
+    },
+    {
+      "scenario": "8k-prefill",
+      "concurrency": 1,
+      "prompt_tokens": 5331,
+      "completion_tokens": 256,
+      "ttft_p50": 0.5253458569995928,
+      "ttft_p95": 0.5253458569995928,
+      "decode_tok_s": 111.74714652578784,
+      "total_tok_s": 90.89678591810103,
+      "wall_s": 2.8163812109996798
+    },
+    {
+      "scenario": "8k-prefill",
+      "concurrency": 4,
+      "prompt_tokens": 5331,
+      "completion_tokens": 256,
+      "ttft_p50": 0.762736736000079,
+      "ttft_p95": 0.7678291669999453,
+      "decode_tok_s": 89.14510175847713,
+      "total_tok_s": 276.8418110159852,
+      "wall_s": 3.6988632470001903
+    },
+    {
+      "scenario": "8k-prefill",
+      "concurrency": 16,
+      "prompt_tokens": 5331,
+      "completion_tokens": 256,
+      "ttft_p50": 1.1247324434998518,
+      "ttft_p95": 1.2977898119997917,
+      "decode_tok_s": 69.11067770312107,
+      "total_tok_s": 839.1788328049422,
+      "wall_s": 4.880962007000562
+    }
+  ]
+}

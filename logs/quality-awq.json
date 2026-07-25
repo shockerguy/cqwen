@@ -1,0 +1,47 @@
+{
+  "tag": "awq",
+  "passed": 7,
+  "total": 8,
+  "rows": [
+    {
+      "probe": "arith-chain",
+      "passed": true,
+      "answer": "\n\nInitial volume: 4800 L\nFirst drain: 37 L/min \u00d7 45 min = 1665 L \u2192 4800 - 1665 = 3135 L\nRefill: 52 L/min \u00d7 28 min = 1456 L \u2192 3135 + 1456 = 4591 L\nSecond drain: 19 L/min \u00d7 61 min = 1159 L \u2192 4591 - 1159 = 3432 L\n3432"
+    },
+    {
+      "probe": "modular",
+      "passed": true,
+      "answer": "\n\nTo compute $7^{222} \\pmod{13}$, we can use Fermat's Little Theorem, which states that for a prime $p$ and an integer $a$ not divisible by $p$, $a^{p-1} \\equiv 1 \\pmod{p}$. Here, $p = 13$ and $a = 7$, so:\n$$7^{12} \\equiv 1 \\pmod{13}$$\n\nWe simplify the exponent $222$ by dividing it by $12$:\n$$222 = 12 \\times 18 + 6$$\nThus,\n$$7^{222} = (7^{12})^{18} \\cdot 7^6 \\equiv 1^{18} \\cdot 7^6 \\equiv 7^6 \\pmod{13}$$\n\nNow we compute $7^6 \\pmod{13}$ step-by-step:\n- $7^2 = 49 \\equiv 10 \\equiv -3 \\pmod{13}$\n- $7^4 = (7^2)^2 \\equiv (-3)^2 = 9 \\pmod{13}$\n- $7^6 = 7^4 \\cdot 7^2 \\equiv 9 \\cdot (-3) = -27 \\pmod{13}$\n\nSince $-27 = -2 \\times 13 - 1$, we have:\n$$-27 \\equiv -1 \\equiv 12 \\pmod{13}$$\n\nTherefore, $7^{222} \\equiv 12 \\pmod{13}$.\n\n12"
+    },
+    {
+      "probe": "combinatorics",
+      "passed": true,
+      "answer": "\n\nTo find the number of distinct arrangements of the letters in MISSISSIPPI, we use the formula for permutations of a multiset:\n\\[\n\\frac{n!}{n_1! \\cdot n_2! \\cdot n_3! \\cdot n_4!}\n\\]\nThe word contains 11 letters total: 1 M, 4 I's, 4 S's, and 2 P's. Substituting these values:\n\\[\n\\frac{11!}{1! \\cdot 4! \\cdot 4! \\cdot 2!} = \\frac{39,916,800}{1 \\cdot 24 \\cdot 24 \\cdot 2} = \\frac{39,916,800}{1,152} = 34,650\n\\]\n\n34650"
+    },
+    {
+      "probe": "word-logic",
+      "passed": true,
+      "answer": "\n\nBased on the clues:\n1. Red is in position 1.\n2. Green is immediately left of White, forming a [Green, White] block.\n3. Blue is immediately right of Yellow, forming a [Yellow, Blue] block.\n4. These two blocks must fill positions 2\u20135. The only possible arrangements are `R G W Y B` or `R Y B G W`.\n5. Since Yellow cannot be in position 2, `R Y B G W` is eliminated.\n\nThe only valid order is:\nRed Green White Yellow Blue"
+    },
+    {
+      "probe": "code-trace",
+      "passed": true,
+      "answer": "\n\nHere's the step-by-step trace:\n\n- `i=0, x=3`: `acc += 3*0` \u2192 `acc = 0`\n- `i=1, x=1`: `acc -= 1` \u2192 `acc = -1`\n- `i=2, x=4`: `acc += 4*2` \u2192 `acc = 7`\n- `i=3, x=1`: `acc -= 1` \u2192 `acc = 6`\n- `i=4, x=5`: `acc += 5*4` \u2192 `acc = 26`\n- `i=5, x=9`: `acc -= 9` \u2192 `acc = 17`\n- `i=6, x=2`: `acc += 2*6` \u2192 `acc = 29`\n- `i=7, x=6`: `acc -= 6` \u2192 `acc = 23`\n\n23"
+    },
+    {
+      "probe": "instruction-following",
+      "passed": false,
+      "answer": ""
+    },
+    {
+      "probe": "unit-conversion",
+      "passed": true,
+      "answer": "\n\nTo find the theoretical maximum tokens per second, divide the memory bandwidth by the amount of data read per token.\n\n1. Convert the per-token weight size from GiB to GB:\n   `1.5 GiB \u00d7 1.073741824 GB/GiB = 1.610612736 GB`\n\n2. Divide the bandwidth by the per-token data size:\n   `864 GB/s \u00f7 1.610612736 GB/token \u2248 536.446 tokens/s`\n\n3. Round to the nearest integer:\n   `536`\n\n536"
+    },
+    {
+      "probe": "long-context-recall",
+      "passed": true,
+      "answer": "\n\n5956"
+    }
+  ]
+}

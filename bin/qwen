@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Wrapper so `qwen` works from any shell without activating the venv by hand.
+exec /opt/pytorch/bin/python /home/ec2-user/cqwen/cli/qwen.py "$@"

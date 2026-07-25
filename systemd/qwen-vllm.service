@@ -1,0 +1,35 @@
+[Unit]
+Description=vLLM server for Qwen3.6-35B-A3B
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/home/ec2-user/cqwen
+Environment=HOME=/home/ec2-user
+ExecStart=/home/ec2-user/cqwen/scripts/serve.sh
+
+# Weight load plus torch.compile and CUDA graph capture is slow on a cold
+# inductor cache; the first boot after a code or flag change needs the room.
+TimeoutStartSec=1800
+
+# vLLM drains in-flight requests on SIGINT.
+KillSignal=SIGINT
+TimeoutStopSec=90
+
+Restart=on-failure
+RestartSec=15
+
+# Weight loading takes minutes, so a config error that fails in seconds would
+# otherwise thrash indefinitely. Give up after 3 failures in 10 minutes.
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=qwen-vllm
+
+[Install]
+WantedBy=multi-user.target

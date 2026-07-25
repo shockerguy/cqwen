@@ -1,0 +1,72 @@
+{
+  "tag": "awq",
+  "spec": null,
+  "results": [
+    {
+      "scenario": "short-prompt",
+      "concurrency": 1,
+      "prompt_tokens": 31,
+      "completion_tokens": 256,
+      "ttft_p50": 0.046215853000830975,
+      "ttft_p95": 0.046215853000830975,
+      "decode_tok_s": 115.40020880315674,
+      "total_tok_s": 113.03903912102234,
+      "wall_s": 2.2647043180004403
+    },
+    {
+      "scenario": "short-prompt",
+      "concurrency": 4,
+      "prompt_tokens": 31,
+      "completion_tokens": 256,
+      "ttft_p50": 0.6379764229995999,
+      "ttft_p95": 0.6386223790013901,
+      "decode_tok_s": 88.96073301808624,
+      "total_tok_s": 291.18290433963233,
+      "wall_s": 3.516689972999302
+    },
+    {
+      "scenario": "short-prompt",
+      "concurrency": 16,
+      "prompt_tokens": 31,
+      "completion_tokens": 256,
+      "ttft_p50": 0.6755779059994893,
+      "ttft_p95": 0.6774352440006624,
+      "decode_tok_s": 66.82017855683665,
+      "total_tok_s": 908.4202741141296,
+      "wall_s": 4.5089262279998366
+    },
+    {
+      "scenario": "8k-prefill",
+      "concurrency": 1,
+      "prompt_tokens": 5331,
+      "completion_tokens": 256,
+      "ttft_p50": 0.36680724800135067,
+      "ttft_p95": 0.36680724800135067,
+      "decode_tok_s": 111.99617718550385,
+      "total_tok_s": 96.504250754049,
+      "wall_s": 2.6527328899992426
+    },
+    {
+      "scenario": "8k-prefill",
+      "concurrency": 4,
+      "prompt_tokens": 5331,
+      "completion_tokens": 256,
+      "ttft_p50": 0.16182192949963792,
+      "ttft_p95": 0.16297360899989144,
+      "decode_tok_s": 88.09149229722685,
+      "total_tok_s": 333.6279687503585,
+      "wall_s": 3.069287038000766
+    },
+    {
+      "scenario": "8k-prefill",
+      "concurrency": 16,
+      "prompt_tokens": 5331,
+      "completion_tokens": 256,
+      "ttft_p50": 0.41912472500007425,
+      "ttft_p95": 0.4281124449989875,
+      "decode_tok_s": 61.52171081386757,
+      "total_tok_s": 892.0285939497636,
+      "wall_s": 4.591781056999025
+    }
+  ]
+}
